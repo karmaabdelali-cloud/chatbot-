@@ -1,0 +1,1140 @@
+1 
+                                                 
+Casablanca - Avril 2026 
+ 
+détaillée 
+2025 - 2026                                                           Étude de l'existant enrichie + conception 
+Année universitaire                                             Objet de la présente version 
+                                                                              Pr. Tarik Ahajjam 
+Réalisé par                                                           Encadré par 
+ 
+ 
+(conception)
+Version améliorée du rapport - Partie I corrigée et Partie II 
+ 
+pour la personnalisation de l'apprentissage en informatique 
+Conception et développement d'un chatbot intelligent 
+PROJET DE FIN D'ÉTUDES 
+ 
+ 
+Filière : Licence Développement Informatique 
+Département de Mathématiques et Informatique 
+Faculté des Sciences Ben M'Sick 
+Université Hassan II de Casablanca 
+----------------Page (0) Break----------------
+2 
+                                                 
+Bibliographie et webographie ................................................................................................... 31 
+Conclusion générale ................................................................................................................. 31 
+6. Sécurité, éthique et règles de personnalisation .................................................................... 30 
+5. Choix techniques et justification ........................................................................................ 29 
+3. Modélisation UML et diagrammes de conception ............................................................... 23 
+2. Architecture générale de la solution ................................................................................... 22 
+1. Objectifs de la conception ................................................................................................. 22 
+Partie II - Conception ............................................................................................................... 22 
+6. Cahier des charges préliminaire ......................................................................................... 20 
+5. Étude de l’existant enrichie ............................................................................................... 11 
+2. Analyse du besoin...............................................................................................................8 
+1. Contexte du projet ..............................................................................................................7 
+Partie I - Étude et analyse du projet ...........................................................................................6 
+4. Objectifs du projet ..............................................................................................................6 
+3. Problématique ....................................................................................................................5 
+1. Contexte général .................................................................................................................5 
+Introduction générale .................................................................................................................5 
+Résumé.......................................................................................................................................4 
+Remerciements ...........................................................................................................................3 
+Cette table des matières résume les sections majeures du rapport. 
+Table des matières 
+----------------Page (1) Break----------------
+3 
+                                                 
+indirectement, à cette étape du PFE, par leurs conseils, leurs suggestions ou leur soutien moral. 
+Enfin, nous exprimons notre gratitude à toutes les personnes qui ont contribué, directement ou 
+rendu possible la maturation de ce projet. 
+Développement Informatique, pour la formation reçue et pour l'environnement académique qui a 
+Mathématiques et Informatique, ainsi que l'ensemble des enseignants de la filière Licence 
+Nous remercions également la Faculté des Sciences Ben M'Sick, le Département de 
+apportée tout au long de ce travail. 
+qualité de son accompagnement, la pertinence de ses remarques et l'orientation méthodologique 
+Nous adressons nos remerciements les plus sincères à notre encadrant, Pr. Tarik Ahajjam, pour la 
+Remerciements 
+----------------Page (2) Break----------------
+4 
+                                                 
+l'apprentissage ; RAG ; quiz adaptatif ; suivi de progression.   
+Mots-clés : chatbot pédagogique ; intelligence artificielle éducative ; personnalisation de 
+développement et de validation du prototype.  
+nécessaires à la réalisation. L'ensemble constitue une base solide pour le passage à la phase de 
+architecture, modules, règles de personnalisation, choix techniques et diagrammes UML 
+apports et leurs limites. La deuxième partie propose une conception complète de la solution : 
+d'exemples observés au Maroc et à l'international, en mettant en évidence leurs outils, leurs 
+progression. La première partie du rapport corrige et enrichit l'étude de l'existant à partir 
+quiz, d'analyser les réponses fournies par l'apprenant et d'ajuster la difficulté en fonction de sa 
+programmation, de structures de données et de bases de données, de générer des exercices et des 
+proposer un assistant pédagogique capable d'expliquer des notions d'algorithmique, de 
+individualisé et mieux adapté aux différences de niveau entre étudiants. L'objectif visé est de 
+conversationnels en éducation et répond au besoin d'un accompagnement plus réactif, plus 
+l'apprentissage en informatique. Le projet s'inscrit dans le contexte de l'essor des assistants 
+conception et au développement d'un chatbot intelligent pour la personnalisation de 
+Ce rapport présente une version améliorée du mémoire de Projet de Fin d'Études consacré à la 
+Résumé 
+----------------Page (3) Break----------------
+5 
+d'un feedback exploitable plutôt qu'une simple réponse immédiate. 
+explications, adaptation de la difficulté, conservation d'un historique d'apprentissage et génération 
+Cette problématique recouvre plusieurs défis : qualité pédagogique des réponses, fiabilité des 
+activités d'entraînement et le niveau de difficulté à la progression réelle de chaque apprenant ? 
+d'accompagner efficacement des étudiants en informatique, tout en adaptant ses explications, ses 
+La problématique centrale peut être formulée ainsi : comment concevoir un chatbot capable 
+3. Problématique 
+un mécanisme de traçabilité et une personnalisation progressive du niveau. 
+limiter à une interface conversationnelle générique ; elle doit intégrer une logique pédagogique, 
+résultats pour mieux adapter la suite du parcours d'apprentissage. La solution ne doit donc pas se 
+l'étudiant, d'expliquer des concepts, de proposer des exercices ou des quiz, puis d'analyser les 
+Le projet vise la mise en place d'un chatbot pédagogique intelligent capable de dialoguer avec 
+2. Contexte spécifique du projet 
+différencié à chaque étudiant, surtout lorsque les niveaux sont hétérogènes. 
+cadre classique, l'enseignant ne peut pas toujours fournir un accompagnement continu et 
+rigoureux et s'entraîner régulièrement sur des exercices de difficulté progressive. Or, dans un 
+étudiants doivent assimiler des notions abstraites, mobiliser un raisonnement algorithmique 
+Dans les enseignements d'informatique, cette problématique est particulièrement importante. Les 
+[R1][R2]. 
+intelligent capable d'aider les étudiants à apprendre l'informatique de manière personnalisée 
+l'encadrement insiste précisément sur cette ambition : concevoir un assistant pédagogique 
+d'accompagner des parcours de plus en plus individualisés. Le sujet du PFE fourni par 
+répondre rapidement aux questions des apprenants, d'offrir des explications contextualisées et 
+numériques d'apprentissage. Les établissements cherchent désormais des solutions capables de 
+L'intelligence artificielle conversationnelle occupe une place croissante dans les environnements 
+1. Contexte général 
+Introduction générale 
+----------------Page (4) Break----------------
+6 
+disponibles. 
+réel auquel répond le projet et de positionner la future solution par rapport aux outils déjà 
+Cette première partie a pour objectif de montrer la compréhension du sujet, d'analyser le besoin 
+Partie I - Étude et analyse du projet 
+organisation générale du système. 
+de la solution : architecture, modélisation, règles de personnalisation, choix techniques et 
+l'étude de l'existant et le cahier des charges préliminaire. La deuxième partie définit la conception 
+La première partie présente le contexte, l'analyse du besoin, la problématique, les objectifs, 
+6. Annonce du plan 
+moyen de diagrammes et de choix techniques argumentés. 
+comparaison critique des approches observées, puis formalisation d'une architecture cohérente au 
+démarche suivie repose sur quatre axes : analyse du besoin, veille sur les solutions existantes, 
+l'existant plus structurée et ajoute une Partie II complète dédiée à la conception [R1]. La 
+Conformément au guide de rédaction du PFE, cette version renforce la Partie I par une étude de 
+5. Méthodologie adoptée pour cette version améliorée 
+• Suivre la progression individuelle grâce à un historique des interactions et des résultats. 
+• Ajuster le niveau de difficulté à partir des performances observées. 
+• Analyser les réponses de l'apprenant et fournir une correction détaillée. 
+• Générer des exercices et des quiz adaptés au thème étudié. 
+• Expliquer des notions informatiques de manière claire, progressive et illustrée. 
+• Répondre aux questions des étudiants en langage naturel. 
+étudiants dans l'apprentissage de l'informatique et d'adapter l'aide proposée à leur niveau [R2]. 
+L'objectif général est de développer un chatbot pédagogique intelligent capable d'assister les 
+4. Objectifs du projet 
+----------------Page (5) Break----------------
+7 
+ 
+prédictif. 
+avec une personnalisation progressive plutôt qu'une personnalisation avancée de type analytics 
+programmation, de structures de données et de bases de données, dans un contexte d'usage web et 
+La première version du système cible les notions fondamentales d'algorithmique, de 
+Hypothèse de cadrage 
+l'informatique dans un environnement francophone et marocain. 
+réelle opportunité de développer une solution contextualisée pour l'apprentissage de 
+capables de mieux prendre en compte l'hétérogénéité des profils. Troisièmement, il existe une 
+structurées et interactives. Deuxièmement, les dispositifs universitaires ont besoin d'outils 
+conversationnelle sont désormais suffisamment matures pour produire des réponses détaillées, 
+Le choix de ce sujet est justifié par trois constats. Premièrement, les solutions d'IA 
+1.3 Justification 
+guider et relancer l'apprenant à tout moment. 
+la progression. Un chatbot pédagogique bien conçu peut réduire ce délai d'attente, reformuler, 
+SQL) ou sur la résolution d'un exercice, et ce blocage, faute d'aide immédiate, peut freiner toute 
+erreurs. Un étudiant peut se retrouver bloqué sur un concept simple (boucle, tableau, pile, jointure 
+L'apprentissage de l'informatique demande une pratique régulière et un retour rapide sur les 
+1.2 Importance du projet 
+pédagogique concret : expliquer, entraîner, corriger et orienter l'apprenant dans son parcours. 
+adaptatif. Il s'agit de mettre la puissance des grands modèles de langage au service d'un besoin 
+entre les systèmes conversationnels, les tuteurs intelligents et les environnements d'apprentissage 
+Le projet relève du domaine de l'intelligence artificielle appliquée à l'éducation, à l'intersection 
+1.1 Domaine d'application 
+1. Contexte du projet 
+----------------Page (6) Break----------------
+8 
+analogies ou pseudo -code.
+ 
+F2         Explication de concepts                                                                                                     Haute
+                                                                                                                                    
+Fournir des explications progressives avec exemples, 
+langage naturel et d'obtenir des réponses claires.
+ 
+F1         Dialogue pédagogique                                                                                                       Haute
+                                                                                                                                    
+Permettre à l'étudiant de poser des questions en 
+ID         Fonctionnalité attendue    Description                                                                         Priorité
+                                                                                                                                      
+2.3 Besoins fonctionnels 
+suffisant. 
+• Tentation de recourir à des outils généralistes qui répondent vite mais sans cadrage pédagogique 
+• Absence de suivi structuré des acquis, des erreurs récurrentes et des notions à renforcer. 
+uniforme. 
+• Hétérogénéité des niveaux dans un même groupe, ce qui rend difficile une progression 
+• Manque d'immédiateté du feedback après un exercice ou un quiz. 
+individualisé. 
+• Difficulté pour certains étudiants à comprendre des notions abstraites sans accompagnement 
+2.2 Problèmes identifiés 
+ 
+statistiques. 
+contenu 
+Administrateur                                                 connaissances et superviser les comptes et les 
+Gestion technique et 
+Maintenir la plateforme, structurer la base de 
+d'apprentissage. 
+encadrant 
+Référent pédagogique         l'accompagnement humain et respecte l'objectif 
+Enseignant / 
+Disposer d'un outil cohérent qui complète 
+chatbot                             feedback et suivre sa progression. 
+Étudiant 
+Utilisateur principal du        Comprendre un concept, s'entraîner, recevoir un 
+Acteur                    Rôle dans le système         Attentes principales 
+2.1 Parties prenantes et profils utilisateurs 
+2. Analyse du besoin 
+----------------Page (7) Break----------------
+9 
+ 
+pédagogiques.                                                           documentés.
+                                                                   
+Maintenabilité
+ 
+Faciliter l'évolution du code et des contenus             Modules clairement séparés et 
+activités ou interfaces.
+ 
+Extensibilité                                                                                                Architecture modulaire.
+                                                                                                                 
+Permettre l'ajout de nouvelles matières, 
+résultats des étudiants.                                              maîtrisé.
+                                                   
+Sécurité
+ 
+Protéger les données personnelles et les                   Gestion des accès et stockage 
+des explications vérifiables.                                      contrôlées.
+                                               
+Fiabilité
+ 
+Réduire les réponses incohérentes et favoriser          Réponses structurées et 
+interactions courantes.                                              standard.
+                                                   
+Performance
+ 
+Temps de réponse raisonnable pour les                    Réponse fluide pour une question 
+étudiant débutant.                                                      main rapide.
+                                                              
+Ergonomie
+ 
+Interface simple, lisible et accessible à un                Navigation intuitive et prise en 
+Exigence                   Description                                                              Indicateur visé
+                                                                                                          
+2.4 Besoins non fonctionnels  
+ 
+contenus                               pédagogique.
+                                             
+F9                                                                                                                                                    Moyenne
+                                                                                                                                         
+Administration des               Permettre l'enrichissement de la base de connaissances 
+étudiant identifiable.
+ 
+F8         Gestion des profils                                                                                                             Moyenne
+                                                                                                                                         
+Associer les résultats et préférences à un profil 
+notions à renforcer.
+ 
+F7         Suivi de progression                                                                                                          Haute
+                                                                                                                                    
+Conserver l'historique des scores, notions maîtrisées et 
+difficulté                               performances.
+                                              
+F6                                                                                                                                                    Haute
+                                                                                                                                    
+Adaptation de la                   Ajuster la difficulté et le style d'explication selon les 
+explicatif.
+ 
+F5         Analyse des réponses                                                                                                        Haute
+                                                                                                                                     
+Évaluer les réponses de l'étudiant et produire un retour 
+questions courtes ou mini -problèmes.
+ 
+F4         Génération de quiz                                                                                                            Haute
+                                                                                                                                    
+Créer des quiz de vérification sous forme de QCM, 
+au niveau observé.
+ 
+F3         Génération d'exercices                                                                                                       Haute
+                                                                                                                                    
+Proposer des exercices adaptés au thème demandé et 
+ID         Fonctionnalité attendue    Description                                                                         Priorité
+                                                                                                                                      
+----------------Page (8) Break----------------
+10 
+• Guider l'étudiant sans remplacer totalement l'effort de raisonnement attendu. 
+informatiques fondamentales. 
+• Fournir un assistant conversationnel disponible à la demande et centré sur des notions 
+4. Objectifs du système à développer 
+domaine donné ou difficilement transférables au contexte local. 
+pédagogiquement ; les outils pédagogiques spécialisés, eux, sont parfois fermés, limités à un 
+traçabilité claire des progrès. Les outils généralistes sont souvent puissants, mais peu structurés 
+contextualisation au domaine de l'informatique, une adaptation progressive de la difficulté et une 
+simultanément à quatre besoins essentiels de ce PFE : un cadrage pédagogique explicite, une 
+Bien que plusieurs outils conversationnels et éducatifs existent, peu d'entre eux répondent 
+3. Problématique détaillée 
+avancée. 
+projets complexes, intégration complète à un LMS institutionnel, personnalisation multimodale 
+• Hors périmètre de la première version : reconnaissance vocale, correction automatique de 
+adaptation simple du niveau, tableau de progression. 
+• Dans le périmètre : interface web, explication de notions, génération d'exercices et de quiz, 
+2.6 Périmètre initial 
+périmètre MVP clair. 
+• Contraintes temporelles : le projet doit rester réalisable dans le cadre du PFE, ce qui impose un 
+alignées avec l'objectif d'apprentissage. 
+• Contraintes de qualité : nécessité de limiter les réponses trop génériques, approximatives ou non 
+résultats et interface web. 
+• Contraintes techniques : intégration d'un LLM, gestion d'une base documentaire, stockage des 
+adaptées au niveau de l'apprenant. 
+• Contraintes pédagogiques : les réponses doivent rester compréhensibles, progressives et 
+2.5 Contraintes du projet 
+----------------Page (9) Break----------------
+11 
+publiquement à ce jour, ce qui confirme l'intérêt du projet proposé. 
+IA. En revanche, les tuteurs universitaires spécialisés en informatique restent peu documentés 
+initiatives orientées services étudiants, orientation, soutien numérique et apprentissage assisté par 
+Le paysage marocain est en pleine évolution. Les informations publiques montrent surtout des 
+5.2 Exemples de chatbots et assistants pédagogiques au Maroc 
+• Limites techniques, pédagogiques ou organisationnelles. 
+• Transférabilité au contexte d'un chatbot d'apprentissage en informatique. 
+• Traçabilité des interactions et des résultats. 
+• Capacité à générer des activités, corriger et fournir un feedback détaillé. 
+• Présence ou non d'une logique de personnalisation explicite. 
+d'entraînement. 
+• Nature de la solution : assistant de service, tuteur pédagogique, outil de cours ou plateforme 
+5.1 Critères d’analyse retenus 
+capacité de suivi et limites par rapport au besoin du PFE. 
+six critères : cible, finalité pédagogique, degré de personnalisation, mécanismes observables, 
+partir d'informations publiques consultées le 20/04/2026. Les solutions ont été comparées selon 
+Cette section corrige et enrichit la version initiale de l'étude de l'existant. L'analyse a été menée à 
+5. Étude de l’existant enrichie 
+• Conserver un historique des interactions et des résultats pour visualiser la progression. 
+proposées. 
+• Identifier progressivement le niveau de l'utilisateur afin d'adapter l'aide et les activités 
+• Évaluer les réponses et produire un feedback exploitable pour apprendre de l'erreur. 
+• Créer automatiquement des exercices et des quiz cohérents avec le thème étudié. 
+----------------Page (10) Break----------------
+12 
+[R3][R8]. 
+personnalisé, l'aide à la recherche, le soutien à l'écriture et les questions-réponses académiques 
+sécurisé pour les étudiants et les enseignants. Les usages mis en avant couvrent l'apprentissage 
+L'UM6P a communiqué sur l'intégration de ChatGPT Edu, présenté comme un assistant éducatif 
+5.2.2 UM6P ChatGPT Edu 
+Figure 1 - Visuel officiel de l’application MyMoroccanUniv (source : Université Hassan I, [R4]). 
+ 
+quiz adaptatif détaillé. 
+comme un tuteur disciplinaire dédié à l'apprentissage de l'informatique ni comme un moteur de 
+finalité première reste le service universitaire et l'orientation ; le dispositif n'est pas présenté 
+chatbot d'orientation, notifications et services numériques unifiés. Limites par rapport au PFE : la 
+Outils observés : application mobile, services de scolarité, accès aux plateformes d'apprentissage, 
+l'emploi du temps et aux demandes administratives [R4][R5]. 
+explicitement un chatbot d'orientation, en plus de l'accès à Moodle, Rosetta Stone, aux résultats, à 
+avec les universités marocaines. Elle centralise plusieurs services académiques et propose 
+MyMoroccanUniv est une application mobile nationale destinée aux étudiants et déployée en lien 
+5.2.1 MyMoroccanUniv 
+----------------Page (11) Break----------------
+13 
+ 
+le degré d'explicabilité des décisions d'adaptation. 
+la documentation publique ne détaille pas finement les mécanismes de modélisation du niveau, ni 
+davantage orientée contexte scolaire général et non apprentissage universitaire de l'informatique ; 
+adaptatif, rapports pour enseignants et parents. Limites par rapport au PFE : la plateforme est 
+Outils observés : tuteur IA progressif, correction automatique, tableaux de bord, contenu 
+du contenu selon le niveau de l'élève [R7]. 
+progressif disponible 24h/24, une correction automatique, des tableaux de bord et une adaptation 
+Skoolino est une plateforme marocaine d'éducation assistée par IA qui met en avant un assistant 
+5.2.3 Skoolino 
+Figure 2 - Visuel promotionnel associé au déploiement de ChatGPT Edu à l’UM6P (source : Etudiant.ma, [R6]). 
+ 
+compétence au niveau d'un cours donné. 
+d'informatique ni sur une logique explicite de génération d'exercices corrigés et de suivi par 
+rapport au PFE : l'outil est large et polyvalent ; il n'est pas spécifiquement centré sur les cours 
+possibilité de tutorat personnalisé, support à la recherche et à l'écriture académique. Limites par 
+Outils observés : accès institutionnel sécurisé, assistant conversationnel fondé sur ChatGPT Edu, 
+----------------Page (12) Break----------------
+14 
+ 
+informatique, combinant tutorat, quiz adaptatif et suivi par compétence, reste largement ouvert. 
+ou l'apprentissage scolaire général. Le besoin d'un assistant universitaire spécialisé en 
+l'écosystème IA éducatif. Toutefois, elles ciblent principalement l'orientation, les services étudiants 
+Les initiatives marocaines documentées publiquement montrent une progression réelle de 
+Constat principal sur le Maroc 
+ 
+marocain
+ 
+guidées, suivi de progression
+ 
+NeoBac AI                  programme                                                                               Couvre le bac, pas l'université
+                                                                                                                                   
+Chat IA, mini-quiz, corrections 
+Révision alignée 
+assistée                          adaptatif                                              publique limitée
+                                                                                          
+Skoolino                     d'apprentissage              automatique, dashboards, contenu     documentation technique 
+ 
+Plateforme                     Tuteur IA, correction                          Contexte scolaire large, 
+polyvalent                     recherche et à l'écriture                      cours
+                                                                        
+Edu
+ 
+académique                   aide à l'apprentissage, à la                  sur un parcours adaptatif de 
+UM6P ChatGPT 
+Assistant                        ChatGPT Edu, accès sécurisé,            Pas centré sur l'informatique ni 
+services administratifs
+ 
+orientation                                                                                 disciplinaire
+                                                                                
+MyMoroccanUniv                                            d'orientation, accès Moodle et 
+ 
+Services étudiants et                                                                 Faible profondeur pédagogique 
+Application mobile, chatbot 
+Solution                      Finalité dominante      Outils / mécanismes observés          Limites pour le PFE
+                                                                                                                           
+5.2.5 Synthèse du paysage marocain 
+de structures de données avancées. 
+l'enseignement supérieur ; les contenus ne visent pas les notions universitaires d'algorithmique ou 
+programme national. Limites par rapport au PFE : le périmètre est le lycée marocain et non 
+Outils observés : chat IA, mini-quiz, exercices personnalisés, progression, couverture d'un 
+vocabulaire, des contenus et des exercices contextualisés. 
+illustre une tendance importante : l'alignement du chatbot sur un programme local précis, avec un 
+avec des cours, des mini-quiz, des corrections guidées et un suivi de progression [R9]. Le service 
+NeoBac AI se positionne comme un assistant IA pour le programme marocain du baccalauréat, 
+5.2.4 NeoBac AI 
+Figure 3 - Aperçu officiel de la plateforme Skoolino (source : site officiel Skoolino, [R7]). 
+----------------Page (13) Break----------------
+15 
+correction pédagogique d'exercices d'informatique. 
+l'expérience étudiante, mais sa vocation première n'est pas le tutorat disciplinaire approfondi ni la 
+gestion de l'agenda et des ressources. Limites par rapport au PFE : Genie améliore fortement 
+Outils observés : assistant universitaire 24/7, personnalisation des réponses selon l'étudiant, 
+des périodes de pointe [R12]. 
+L'université indique plus de 25 000 téléchargements et jusqu'à 12 000 conversations par jour lors 
+gérer emploi du temps, devoirs, actualités de cours et informations pratiques sur le campus. 
+Deakin University décrit Genie comme un concierge numérique capable d'aider les étudiants à 
+5.3.2 Genie - Deakin University 
+détaillés sur plusieurs modules d'informatique. 
+accompagnement de cours spécifiques, pas nécessairement génération adaptative d'exercices 
+de la base documentaire et au paramétrage du cours ; couverture surtout orientée FAQ et 
+virtuel, extension vers un agent social. Limites par rapport au PFE : forte dépendance à la qualité 
+Outils observés : base de connaissances par cours, réponse asynchrone, assistant d'enseignement 
+s'appuyait sur la plateforme IBM Watson [R11]. 
+communications institutionnelles plus anciennes rappellent également que la première version 
+de connaissances, ce qui montre l'importance de la contextualisation métier [R10]. Des 
+questions récurrentes des étudiants. Georgia Tech précise que chaque cours utilise sa propre base 
+dans le programme OMSCS de Georgia Tech, elle a été conçue pour répondre 24h/24 aux 
+Jill Watson est l'un des exemples les plus connus d'assistant pédagogique universitaire. Déployée 
+5.3.1 Jill Watson - Georgia Tech 
+5.3 Exemples internationaux et infrastructures pédagogiques de référence 
+----------------Page (14) Break----------------
+16 
+Figure 5 - Visuel de Syllabot, chatbot généré à partir du syllabus d’un cours (source : ASU, [R13]). 
+ 
+des contenus injectés et des scénarios prévus. 
+cours et d'organisation, mais la profondeur du tutorat sur le raisonnement algorithmique dépend 
+perspective de déploiement à grande échelle. Limites par rapport au PFE : très bon support de 
+Outils observés : chatbot ancré dans un document de cours, intégration LMS, support 24/7, 
+TutorBots destinés à étendre l'aide académique personnalisée à l'échelle des cours [R14]. 
+cours, avec une intégration directe dans Canvas [R13]. ASU a également travaillé sur des 
+capable de répondre aux questions sur les échéances, le barème, les devoirs et les attentes du 
+ASU met à disposition plusieurs outils d'IA éducative. Syllabot transforme un syllabus en chatbot 
+5.3.3 Syllabot et TutorBots - Arizona State University 
+Figure 4 - Visuel officiel de Genie, assistant numérique de Deakin University (source : Deakin University, [R12]). 
+ 
+----------------Page (15) Break----------------
+17 
+qu'envisagé dans le PFE. 
+et n'offre pas nécessairement un tableau de bord pédagogique personnalisé par compétence tel 
+absence sur mobile au moment de la consultation ; l'outil reste dépendant du catalogue Coursera 
+Limites par rapport au PFE : disponibilité conditionnée à certaines offres d'abonnement et 
+Outils observés : assistance contextuelle intégrée au cours, résumés, clarification, pratique. 
+questions de pratique et l'application des connaissances à des contextes professionnels [R17]. 
+hébergé par Coursera. La plateforme met en avant l'explication de concepts, la synthèse, les 
+Coursera Coach est un assistant d'apprentissage à la demande, ancré dans le contenu expert 
+5.3.5 Coursera Coach 
+Academy Blog, [R16]). 
+Figure 6 - Visuel promotionnel de Khanmigo dans l’écosystème Canvas / Khan Academy (source : Khan 
+ 
+fournisseur. 
+Academy ; nécessité de vérifier les réponses ; dépendance à l'offre et aux contenus du 
+fous de sécurité. Limites par rapport au PFE : couverture surtout liée à l'écosystème Khan 
+Outils observés : tutorat guidé, personnalisation, activités pour apprenants et enseignants, garde-
+[R15][R16]. 
+l'organisation reconnaît aussi que des erreurs ou des faux positifs de modération peuvent exister 
+l'importance de la sécurité, de la supervision parent/enseignant et de la pensée critique ; 
+d'explications, plutôt que de simplement donner la réponse finale. Khan Academy souligne 
+Khanmigo se présente comme un tuteur IA qui guide l'apprenant à l'aide d'indices, de questions et 
+5.3.4 Khanmigo - Khan Academy 
+----------------Page (16) Break----------------
+18 
+ 
+spécialisé
+ 
+micro-feedback                                   transférable sans adaptation
+                                                                
+Duolingo Max            d'entraînement 
+ 
+Explication de l'erreur, roleplay,        Très disciplinaire (langues), peu 
+Assistant 
+cours
+ 
+synthèse, pratique                               conditionnés par l'offre
+                                                       
+Coursera Coach          une plateforme de 
+ 
+Ancrage dans les contenus,                Disponibilité et périmètre 
+Assistant intégré à 
+personnalisation, garde-fous              dépendance à l'écosystème KA
+                                                    
+Khanmigo                   Tuteur IA éducatif
+                                        
+Guidage pédagogique,                        Nécessite vérification, 
+TutorBots                    support académique      documenté, disponibilité continue     plus que tutorat expert
+                                                                                                                           
+ASU Syllabot /           Chatbot de cours /         Intégration LMS, ancrage                   Orientation cours/organisation 
+universitaire
+ 
+contextualisées, grande adoption
+ 
+Deakin Genie              numérique                                                                                 Peu de profondeur disciplinaire
+                                                                                                                                 
+Service étudiant fluide, réponses 
+Concierge 
+universitaire                  forte
+                     
+connaissances, domaine étroit
+ 
+Jill Watson                  d'enseignement              réponses 24/7, contextualisation 
+ 
+Coût de préparation des 
+Assistant                        Base de connaissances par cours, 
+Solution                      Nature                          Forces principales                            Limites pour le projet
+                                                                                                                              
+5.3.7 Synthèse comparative internationale 
+sans adaptation profonde. 
+logique de micro-activité, difficilement transposable telle quelle à l'informatique universitaire 
+Limites par rapport au PFE : solution très spécialisée dans l'apprentissage des langues et dans une 
+Outils observés : explication ciblée de l'erreur, conversation simulée, micro-feedback fréquent. 
+erreurs, et Roleplay pour pratiquer des dialogues simulés [R18]. 
+plateforme met en avant deux fonctionnalités majeures : Explain My Answer pour expliquer les 
+Duolingo Max illustre l'usage d'un chatbot dans un apprentissage fortement structuré. La 
+5.3.6 Duolingo Max 
+----------------Page (17) Break----------------
+19 
+ 
+(4) adaptation explicite du niveau, (5) traçabilité des progrès par thème. 
+(1) spécialisation sur l'informatique, (2) explications graduées, (3) génération d'activités corrigées, 
+Au regard de l'existant, la valeur ajoutée du projet réside dans la combinaison de cinq dimensions : 
+Apports attendus de la solution proposée 
+sur l'historique des interactions pour suivre la progression de l'étudiant dans le temps. 
+éducatifs, proposer des exercices et des quiz adaptés au domaine informatique, puis capitaliser 
+d'un assistant conversationnel moderne, intégrer un guidage pédagogique inspiré des tuteurs 
+Le projet proposé doit se positionner comme une solution hybride. Il doit conserver la fluidité 
+5.5 Positionnement du projet 
+ 
+l'abonnement
+ 
+Coursera Coach                      Moyenne                       Moyenne                  Moyenne
+                                                                                      
+Dépend du catalogue et de 
+vérification nécessaire
+ 
+Khanmigo                               Moyenne                       Élevée                      Moyenne
+                                                                                              
+Écosystème fermé et 
+moyenne                                                    syllabus injecté
+                                                              
+Syllabot                                  Faible à moyenne                                           Moyenne
+                                                                                                 
+Faible à                                                      Très dépendant du 
+connaissances par cours
+ 
+Jill Watson                              Élevée                           Moyenne                  Moyenne
+                                                                                             
+Nécessite une base de 
+élevée
+ 
+Skoolino                                 Moyenne                       Élevée                                                        Contexte scolaire général
+                                                                                                                                               
+Moyenne à 
+d'informatique
+ 
+publiquement
+ 
+UM6P ChatGPT Edu             Faible à moyenne          Moyenne                                                    orienté cours 
+                                                      
+Non détaillée 
+Assistant large, pas 
+disciplinaire                 n
+                
+Solution repère                                                                                             Traçabilité               Limite majeure
+                                                                                                                           
+Ciblage                         Personnalisatio
+5.4 Synthèse comparative transversale 
+----------------Page (18) Break----------------
+20 
+• La difficulté des exercices et quiz doit pouvoir évoluer à partir de l'historique des interactions. 
+• Les réponses doivent être compréhensibles, cohérentes et adaptées au niveau de l'utilisateur. 
+6.3 Critères d'acceptation initiaux 
+ 
+recommandations.
+ 
+Suivi de progression     L'utilisateur consulte son avancement.                    maîtrisées, les difficultés et les 
+                                                      
+Le système affiche les notions 
+commenté.
+ 
+Évaluation rapide          L'étudiant lance un quiz de vérification.
+                                                           
+Le score est calculé, enregistré et 
+après réponse.
+ 
+niveau.
+ 
+Entraînement guidé                                                                                        cohérent puis détaille la solution 
+ 
+L'étudiant sollicite un exercice adapté à son 
+Le système propose un exercice 
+reformulation possible.
+ 
+concept                          notion (boucle, pile, jointure SQL...).
+                                                                     
+claire, un exemple et une 
+Révision d'un                L'étudiant demande une explication sur une 
+Le chatbot fournit une explication 
+Scénario                       Déroulement attendu                                             Résultat attendu
+                                                                                                          
+6.2 Scénarios d'utilisation attendus 
+ 
+Tableau de progression              Afficher scores, thèmes travaillés et recommandations.
+                                                                                      
+Feedback détaillé                       Expliquer l'erreur et proposer une remédiation.
+                                                                                   
+Quiz rapide                                Générer un quiz, corriger et fournir un score.
+                                                                                        
+Génération d'exercice                Produire un exercice contextualisé à la demande.
+                                                                                
+informatique.
+ 
+Dialogue pédagogique
+ 
+Permettre l'échange en langage naturel autour d'une notion 
+Profil étudiant                            Créer un profil, mémoriser l'historique et le niveau indicatif par thème.
+                                                                                                                       
+Fonctionnalité                          Description de l'attendu minimal
+                                                                      
+6.1 Fonctionnalités principales du MVP 
+6. Cahier des charges préliminaire 
+----------------Page (19) Break----------------
+21 
+et sur une base vectorielle pour la recherche contextuelle dans les ressources pédagogiques. 
+moteur quiz / évaluation. Ces composants s'appuient sur une base relationnelle pour la traçabilité 
+système repose sur trois services : un orchestrateur conversationnel, un moteur d'adaptation et un 
+l'authentification, les routes, la sécurité et l'orchestration des requêtes. Le coeur pédagogique du 
+IA spécialisés. L'interface web gère l'interaction avec l'étudiant. Le backend centralise 
+L'architecture logique retenue s'appuie sur un schéma client - serveur enrichi par des composants 
+2. Architecture générale de la solution 
+stockage des données. 
+orchestration conversationnelle, service RAG, moteur d'évaluation, moteur d'adaptation et 
+Dans ce cadre, la solution proposée adopte une organisation modulaire : interface, backend, 
+d'ajouter de nouvelles ressources ou matières sans remettre en cause l'ensemble de l'architecture. 
+des réponses, l'évolutivité technique du système, la traçabilité des interactions et la possibilité 
+La conception doit permettre de garantir quatre propriétés majeures : la cohérence pédagogique 
+1. Objectifs de la conception 
+réalisation. 
+règles de personnalisation explicites et une série de diagrammes UML qui servent de base à la 
+dans la Partie I en une architecture logicielle cohérente, des modules clairement séparés, des 
+Cette deuxième partie formalise la solution technique retenue. Elle traduit les besoins identifiés 
+Partie II - Conception 
+et rapide. 
+• Le scénario principal - poser une question, obtenir une réponse, lancer un quiz - doit être simple 
+• Les scores et les notions travaillées doivent être enregistrés pour un même étudiant. 
+----------------Page (20) Break----------------
+22 
+de détail. Ils montrent successivement les interactions métier (cas d'utilisation), le déroulement 
+Les diagrammes qui suivent traduisent le fonctionnement attendu du système à différents niveaux 
+3. Modélisation UML et diagrammes de conception 
+ 
+et exemples de code.
+ 
+Base vectorielle                                                                               Embeddings / top-k résultats.
+                                                                                                     
+Indexer cours, exercices, corrigés 
+résultats et traces d'apprentissage.
+ 
+Base SQL                                                                                         CRUD sur données structurées.
+                                                                                                               
+Conserver utilisateurs, sessions, 
+recommander la suite du parcours.       recommandations.
+                              
+Moteur d'adaptation
+ 
+Mettre à jour le niveau et                      Historique, résultats / difficulté conseillée, 
+évaluation                          exercices et quiz.
+                                            
+Thème, difficulté / score, correction, feedback.
+ 
+Moteur quiz &                   Générer, corriger et commenter les 
+documentaire.
+ 
+Service RAG                      pertinents à partir de la base                 Thème, mots-clés / passages contextuels.
+                                                                                                                       
+Retrouver les extraits les plus 
+conversationnel                  prompts et formater les réponses.         pédagogique.
+                                                                                 
+Orchestrateur                     Construire le contexte, préparer les      Question, profil, passages RAG / réponse 
+validation, routage des requêtes.
+ 
+API / Backend                                                                                  Requêtes HTTP, jetons, objets JSON.
+                                                                                                                 
+Authentification, sécurité, 
+recommandations.
+ 
+progression.
+ 
+Interface web                     tableau de bord et des 
+ 
+Question utilisateur / réponse structurée / score / 
+Affichage du chat, des quiz, du 
+Module                              Rôle principal                                      Entrées / sorties typiques
+                                                                                                            
+2.1 Rôle des modules 
+Figure 7 - Architecture logique proposée pour le chatbot pédagogique. 
+ 
+----------------Page (21) Break----------------
+23 
+1. Les acteurs du système 
+Figure 8 - Diagramme de cas d’utilisation du système. 
+ 
+ainsi que les opérations de gestion réservées à l'enseignant ou à l'administrateur. 
+Le diagramme de cas d'utilisation met en évidence les fonctionnalités accessibles à l'étudiant 
+3.1 Diagramme de cas d’utilisation 
+modèle de données). 
+structure objet (diagramme de classes), puis la projection technique du système (déploiement et 
+d'une session (activité), les échanges internes entre composants (séquences boîte blanche), la 
+----------------Page (22) Break----------------
+24 
+au niveau de l’étudiant.  
+• 
+Demander un exercice : permet au chatbot de proposer des exercices adaptés 
+concept informatique.  
+• 
+Demander une explication : permet d’obtenir une explication détaillée d’un 
+problème spécifique.  
+• 
+Poser une question : permet d’interroger le chatbot sur un concept ou un 
+aux services personnalisés.  
+• 
+S’authentifier : permet à l’étudiant de se connecter au système afin d’accéder 
+L’étudiant peut accéder aux fonctionnalités suivantes : 
+  Fonctionnalités liées à l’étudiant 
+⚙️ 2. Les cas d’utilisation du système 
+ 
+• 
+consulter les statistiques  
+• 
+administrer les utilisateurs  
+• 
+gérer les contenus pédagogiques  
+Cet acteur représente les utilisateurs responsables de la gestion du système. Il peut : 
+  Enseignant / Administrateur 
+• 
+suivre sa progression  
+• 
+s’entraîner à travers des exercices et des quiz  
+• 
+poser des questions  
+• 
+apprendre des concepts informatiques  
+L’étudiant est l’utilisateur principal du système. Il interagit avec le chatbot afin de : 
+  Étudiant 
+Le système met en jeu deux types d’acteurs : 
+----------------Page (23) Break----------------
+25 
+quiz.  
+→ L’étudiant doit obligatoirement soumettre ses réponses pour compléter un 
+• 
+Faire un quiz inclut Soumettre une réponse 
+Cette relation indique qu’un cas d’utilisation inclut obligatoirement un autre. 
+✔️ Relation <<include>> 
+Le diagramme présente également des relations entre certains cas d’utilisation : 
+  3. Relations entre les cas d’utilisation 
+ 
+l’utilisation du système.  
+• 
+Consulter les statistiques : analyse des performances des étudiants et de 
+enseignants) et des droits d’accès.  
+• 
+Gérer les utilisateurs et les rôles : gestion des comptes (étudiants, 
+cours, exercices et quiz.  
+• 
+Gérer les contenus pédagogiques : ajout, modification ou suppression des 
+L’enseignant ou administrateur dispose des fonctionnalités suivantes : 
+  Fonctionnalités liées à l’enseignant / administrateur 
+ 
+personnalisées basées sur le niveau et les performances.  
+• 
+Recevoir des recommandations : permet d’obtenir des suggestions 
+compétences acquises, etc.).  
+• 
+Consulter la progression : permet à l’étudiant de suivre son évolution (scores, 
+après la soumission des réponses.  
+• 
+Consulter le feedback : permet d’obtenir une correction et des explications 
+questions du quiz.  
+• 
+Soumettre une réponse : permet à l’étudiant d’envoyer ses réponses aux 
+questions.  
+• 
+Faire un quiz : permet de tester les connaissances de l’étudiant à travers des 
+----------------Page (24) Break----------------
+26 
+puis mise à jour du profil. 
+authentification, choix du besoin, récupération du contexte, génération de l'activité, correction, 
+Le diagramme d'activité synthétise le parcours type d'une session d'apprentissage personnalisée : 
+3.2 Diagramme d’activité 
+ 
+l’étudiant. 
+→ Les recommandations sont générées en fonction de la progression de 
+• 
+Recevoir des recommandations étend Consulter la progression 
+Cette relation indique un comportement optionnel ou conditionnel. 
+✔️ Relation <<extend>> 
+ 
+feedback.  
+→ Après avoir soumis une réponse, le système fournit automatiquement un 
+• 
+Soumettre une réponse inclut Consulter le feedback 
+----------------Page (25) Break----------------
+27 
+pédagogique et le niveau estimé de l étudiant afin d adapter le contenu. 
+Personnalisation : avant de générer la réponse, le chatbot récupère le contexte 
+ 
+une notion, entraînement via exercice ou quiz, ou consultation simple de la progression.  
+ Premier point de décision : le système identifie le besoin dominant : compréhension d 
+ 
+étudiant. 
+Démarrage : la session commence par la connexion ou la récupération du profil de l 
+ 
+Figure 9 - Diagramme d’activité d’une session d’apprentissage. 
+ 
+----------------Page (26) Break----------------
+28 
+permet de calculer un score et d alimenter le suivi des acquis. RessourcePédagogique et 
+Question et RéponseÉtudiant : un quiz contient plusieurs questions ; chaque réponse soumise 
+/ assistant), le contenu et un horodatage, ce qui structure l historique conversationnel. Quiz, 
+Message : une session regroupe plusieurs messages. Chaque message conserve le rôle (utilisateur 
+les indicateurs de maîtrise par thème. Cette classe est centrale pour la personnalisation. Session et 
+ ProfilÉtudiant : il mémorise le niveau estimé, les préférences de réponse, la moyenne récente et 
+identité. Elle est liée à un ProfilÉtudiant lorsque le rôle correspond à un apprenant. 
+Explication détaillée : Classe Utilisateur : elle porte les informations de base de connexion et d 
+ 
+Figure 12 - Diagramme de classes  
+ 
+transition entre conception fonctionnelle et implémentation orientée objet. 
+session, message, ressource pédagogique, quiz, question, réponse et recommandation. Il facilite la 
+Le diagramme de classes formalise les entités logiques du système : utilisateur, profil étudiant, 
+3.5 Diagramme de classes 
+réponse instantanée 
+explicable et orientée vers la progression, et pas seulement vers la génération d une 
+ Valeur du diagramme : cette vue garantit que la logique pédagogique est continue, 
+ 
+à une lecture guidée. 
+une correction, calcule un score, puis met à jour le profil et l historique ; sinon, il se limite 
+ Deuxième point de décision : si l étudiant répond à une activité, le système applique 
+ 
+----------------Page (27) Break----------------
+29 
+d'API rapides et bien documentées.
+ 
+Backend                        FastAPI
+                              
+Très adapté à Python et aux composants IA; facilite l'écriture 
+chat, les quiz et le tableau de bord.
+ 
+Frontend                        React.js
+                              
+Permet une interface dynamique, modulaire et réactive pour le 
+Couche                         Choix proposé                         Justification
+                                                                              
+5. Choix techniques et justification 
+ 
+elle a l'avantage d'être compréhensible, traçable et suffisamment robuste pour un MVP. 
+0,3 × réussite des exercices + 0,2 × régularité récente. Cette règle n'a pas vocation à être parfaite; 
+Pour un thème donné, on peut calculer un score de maîtrise simple : M = 0,5 × moyenne des quiz + 
+Proposition d’indicateur de maîtrise 
+exemple de code, pseudo-code, quiz rapide). 
+• Le système conserve également des préférences d'interaction (réponse brève, réponse détaillée, 
+simples et recommande un nouveau quiz de diagnostic. 
+• Si le score est inférieur à 50 %, le chatbot reformule le concept, revient à des prérequis plus 
+davantage d'exercices de consolidation. 
+• Si les scores se situent entre 50 % et 79 %, la difficulté est maintenue et le système propose 
+supérieure ou égale à 80 %, la difficulté recommandée augmente d'un niveau. 
+• Si l'étudiant réussit plusieurs activités successives sur un thème et obtient une moyenne 
+récursivité, SQL, arbres) dispose d'un indicateur de maîtrise mis à jour au fil des interactions. 
+explicable et réaliste à implémenter dans le cadre d'un PFE. Chaque thème (ex. tableaux, 
+La personnalisation proposée dans cette première version repose sur un mécanisme simple, 
+4. Règles de personnalisation et logique pédagogique 
+backend. 
+facilite le découpage des modèles ORM, des schémas de validation et des services métier du 
+action conseillée pour la suite du parcours. Intérêt pour le développement : cette modélisation 
+Recommandation : les ressources servent de base au RAG ; les recommandations résument l 
+----------------Page (28) Break----------------
+30 
+• Prévoir un mécanisme simple pour signaler une réponse inexacte ou peu claire. 
+l'effort personnel. 
+• Rappeler que le chatbot est un assistant d'apprentissage et non un substitut à l'enseignant ni à 
+formulations non pédagogiques. 
+• Encadrer les prompts afin de réduire les réponses hors sujet, les fuites d'information ou les 
+excessive. 
+• Journaliser les interactions utiles pour l'analyse et le débogage, tout en évitant une conservation 
+• Ne stocker que les données nécessaires au suivi pédagogique. 
+• Authentifier les utilisateurs et cloisonner les rôles d'accès. 
+6. Sécurité, éthique et règles de personnalisation  
+premier prototype académique.  
+proposition retenue privilégie néanmoins une pile sobre, facile à expliquer  et réaliste pour un 
+LLM, une base de données relationnelle ou NoSQL et une interface web moderne [R2]. La 
+Ces choix techniques restent cohérents avec le sujet initial, qui suggère déjà Python, une API 
+ 
+démonstrations.
+ 
+Déploiement                  Docker + Nginx
+                                   
+Facilite la mise en production, la reproductibilité et les 
+éventuel enseignant.
+ 
+Authentification            JWT + rôles
+                          
+Solution simple pour distinguer étudiant, administrateur et 
+auto-hébergé
+ 
+contraintes de confidentialité.
+ 
+LLM                              ou modèle open source 
+ 
+Le choix final dépendra du budget, de la disponibilité et des 
+API de modèle de langage 
+optionnel)
+ 
+d'appel au modèle.
+ 
+Orchestration IA           structurés (LangChain 
+ 
+Permet de séparer la logique métier de la simple orchestration 
+Services Python + prompts 
+sémantique                    équivalente                                des passages pertinents pour le RAG.
+                                                                                                        
+Recherche                     pgvector ou base vectorielle     Permet d'indexer les ressources pédagogiques et de récupérer 
+compatible avec des besoins d'évolution.
+ 
+Base relationnelle         PostgreSQL
+                        
+Robuste pour les comptes, sessions, résultats et historiques; 
+Couche                         Choix proposé                         Justification
+                                                                              
+----------------Page (29) Break----------------
+31 
+détaillés pour passer à la réalisation. Les prochaines étapes consisteront à développer le 
+de personnalisation explicites, un modèle de données cohérent et des diagrammes suffisamment 
+La conception proposée répond à ce constat en définissant une architecture modulaire, des règles 
+apprentissage de l'informatique, génération d'activités, adaptation graduelle et suivi des progrès. 
+couvre toutefois, de manière simple et contextualisée, l'ensemble des besoins du sujet : 
+cours, l'adaptation ou la mise à disposition de services étudiants. Aucun exemple repéré ne 
+excellent dans le guidage pédagogique, d'autres dans la fluidité conversationnelle, la gestion de 
+assistants éducatifs actuels apportent chacun une partie de la réponse au besoin : certains 
+Partie II complète et exploitable pour la suite du PFE. L'étude de l'existant montre que les 
+Cette version améliorée du rapport renforce sensiblement la qualité de la Partie I et fournit une 
+Conclusion générale 
+ 
+démonstration finale.
+ 
+Lot 5                                                                                             Scénarios de test, captures et prototype validé.
+                                                                                                                                     
+Réaliser les tests, la stabilisation et la 
+tableau de progression.
+ 
+Lot 4                                                                                             Historique, score de maîtrise, recommandations.
+                                                                                                                                        
+Implémenter l'adaptation du niveau et le 
+correction.
+ 
+Lot 3                                                                                             Moteur quiz + feedback détaillé.
+                                                                                                                    
+Ajouter la génération d'exercices, quiz et 
+service RAG.
+ 
+Lot 2                                                                                             Recherche contextuelle dans les cours et ressources.
+                                                                                                                                             
+Intégrer la base documentaire et le 
+de données et le chat simple.
+ 
+Lot 1                                                                                             Interface minimale + API + persistance des messages.
+                                                                                                                                               
+Mettre en place l'authentification, la base 
+Sprint / lot           Objectif                                                          Livrables attendus
+                                                                                            
+7. Organisation prévisionnelle du développement 
+ 
+proposer des indices, une démarche et une correction progressive. 
+ne doit pas systématiquement fournir la solution complète d'emblée ; elle doit, autant que possible, 
+Le système doit favoriser le raisonnement de l'étudiant. Lorsqu'un exercice est demandé, la réponse 
+Principe éthique retenu 
+----------------Page (30) Break----------------
+32 
+                                                 
+[R16] Khan Academy Blog, exemples de fonctionnalités et de personnalisation de Khanmigo,  
+consultée le 20/04/2026. 
+[R15] Khan Academy Help Center, documentation sur Khanmigo et ses règles d’usage, 
+[R14] Arizona State University, “Scaling TutorBots”, page de projet consultée le 20/04/2026. 
+[R13] Arizona State University, “Syllabot”, page officielle consultée le 20/04/2026. 
+le 20/04/2026. 
+[R12] Deakin University, “Deakin’s Genie: a virtual digital assistant out of the bottle”, consulté 
+IBM Watson, consultées le 20/04/2026. 
+[R11] Georgia Tech News Center, informations institutionnelles sur Jill Watson et son origine 
+20/04/2026. 
+[R10] Georgia Tech ML@GT, “Jill Watson, an AI Pioneer in Education, Turns 4”, consulté le 
+[R9] NeoBac AI, site officiel, consulté le 20/04/2026. 
+[R8] OpenAI, “Introducing ChatGPT Edu”, page officielle consultée le 20/04/2026. 
+[R7] Skoolino, site officiel, consulté le 20/04/2026. 
+consulté le 20/04/2026. 
+[R6] Etudiant.ma, “L’UM6P devient la première université africaine à intégrer ChatGPT Edu”, 
+national et le recours à l’IA, consultées le 20/04/2026. 
+[R5] SNRT News / médias de lancement de MyMoroccanUniv, informations sur le déploiement 
+Étudiants Marocains”, page consultée le 20/04/2026. 
+[R4] Université Hassan I, “MyMoroccanUniv : L’Application Mobile Officielle pour les 
+20/04/2026. 
+[R3] UM6P Digital Ecosystem Office, “ChatGPT Edu”, page officielle consultée le 
+Personnalisation de l’Apprentissage en Informatique », document fourni. 
+[R2] Sujet de PFE : « Conception et Développement d’un Chatbot Intelligent pour la 
+Casablanca, document fourni. 
+[R1] Tarik Ahajjam, Guide du PFE : Rédaction du rapport et présentation (soutenance), FSBM 
+Bibliographie et webographie 
+pertinence pédagogique des réponses produites. 
+prototype, intégrer la base de connaissances, valider les scénarios d'usage et mesurer la 
+----------------Page (31) Break----------------
+33 
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+Windows 11                                                           Système d’exploitation principal 
+Outil                                                                     Rôle 
+1.2 Logiciels 
+ 
+Poste client de test                                                        PC fixe sous Windows 11, RAM 8 Go 
+Core i7, SSD 512 Go 
+Serveur de développement                                         PC portable Dell Latitude, RAM 16 Go, CPU Intel 
+Composant                                                    Caractéristique 
+1.1 Matériel 
+1. Environnement de réalisation: 
+difficultés rencontrées et leurs solutions. 
+l’environnement jusqu’au développement des fonctionnalités principales, en passant par les 
+Objectif : Présenter la mise en œuvre technique du projet, depuis l’installation de 
+Partie III: Réalisation 
+[R18] Duolingo, “Duolingo Max Shows the Future of AI Education”, consulté le 20/04/2026. 
+20/04/2026. 
+[R17] Coursera, “Coursera Coach - AI-Powered Guide for Tailored Learning”, consulté le 
+consultés le 20/04/2026. 
+----------------Page (32) Break----------------
+34 
+facilitant la syntaxe, la navigation et le débogage. 
+langage et aux technologies du projet a été choisi. Il a été enrichi d’extensions 
+•    Environnement de développement intégré (IDE) : un éditeur de code adapté au 
+également le travail en équipe et la synchronisation sur un dépôt distant. 
+tracer l’ensemble des modifications du code source et des documents. Il permet 
+•    Gestionnaire de versions : un outil de contrôle de version a été mis en place pour 
+plusieurs outils annexes ont été installés et configurés : 
+Afin d’assurer un suivi rigoureux du développement et de faciliter le travail collaboratif, 
+2.1.2 Installation des outils annexes 
+IV.     Installation des outils de développement complémentaires [IDE, client FTP, etc.] 
+III.     Installation du [système de gestion de base de données]. 
+II.     Installation du [langage/framework principal] sur la machine de développement. 
+local, machine virtuelle, etc.]. 
+I.     Installation de l'environnement de développement local [préciser l'outil utilisé : serveur web 
+2.1.1 Installation de l'environnement de développement 
+  
+2.1 Installation
+travail, configuration des outils et développement progressif des fonctionnalités. 
+La réalisation s'est déroulée en trois grandes phases : installation de l'environnement de 
+ 
+2. Étapes de réalisation
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+----------------Page (33) Break----------------
+35 
+fichier n’est pas versionné 
+de configuration dédié, séparé du code source pour des raisons de sécurité. Ce 
+nom d’utilisateur, mot de passe, nom de la base) ont été regroupées dans un fichier 
+2.   Configuration des paramètres de connexion: Les informations d’accès (hôte, port, 
+création pour garantir la cohérence des données. 
+gestion choisi. Son nom, son jeu de caractères et sa collation ont été définis dès la 
+1.   Création de la base de données: Une base de données a été créée sur le système de 
+2.2.1 Configuration de la base de données 
+l’environnement de développement soit opérationnel et adapté aux besoins du projet 
+Une fois l’installation des outils terminée, plusieurs paramètres ont été configurés pour que 
+2.2 Configuration 
+ 
+avancements et centraliser la documentation interne. 
+tableau Kanban ou messagerie) a été adoptée pour organiser les tâches, notifier les 
+•    Outil de communication et de suivi de projet : une plateforme collaborative (type 
+techniques. 
+de manière sécurisée les accès aux environnements de test et aux comptes 
+•    Gestionnaire de mots de passe ou coffre d’équipe (si pertinent) : pour partager 
+interfaces et la vérification des échanges clients-serveur. 
+console, un débogueur et un inspecteur réseau, indispensables pour le débogage des 
+•    Navigateur web avec outils de développement : le navigateur utilisé intègre une 
+(création de tables, exécution de requêtes, vérification des index). 
+commande) a été mis en place pour administrer visuellement la base de données 
+•    Utilitaire de gestion de base de données : un outil graphique (ou en ligne de 
+comportement des endpoints avant l’intégration dans l’interface utilisateur 
+requêtes HTTP vers les services développés, d’inspecter les réponses et de valider le 
+•    Client de test d’API : un outil dédié a été installé pour permettre de simuler des 
+----------------Page (34) Break----------------
+36 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+l’environnement : 
+Les paramètres suivants ont été ajustés dans les fichiers de configuration de 
+2.2.3 Configuration des paramètres techniques généraux 
+place pour interdire l’accès aux ressources non autorisées. 
+Un middleware ou un système de vérification systématique des droits a été mis en 
+•    Gestion des droits : pour chaque profil, une liste d’actions autorisées a été définie. 
+standard, invité, etc.) ont été identifiés et créés dans le système. 
+•    Définition des profils utilisateurs : les différents rôles (administrateur, utilisateur 
+a été retenu (authentification par session, par jeton, ou via un annuaire externe) 
+•    Choix du mécanisme d’authentification : selon la nature du projet, un mécanisme 
+2.2.2 Configuration de l’authentification et des accès 
+d’erreur, les paramètres ont été ajustés jusqu’à obtention d’une connexion stable. 
+l’application pouvait communiquer correctement avec la base de données. En cas 
+3.   Vérification de la connexion: Une connexion test a été effectuée pour valider que 
+----------------Page (35) Break----------------
+37 
+ 
+ 
+ 
+----------------Page (36) Break----------------
